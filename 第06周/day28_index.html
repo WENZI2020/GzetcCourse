@@ -20,7 +20,39 @@
 		<script src="https://cdn.staticfile.org/jquery/3.2.1/jquery.min.js"></script>
 		<script src="https://cdn.bootcdn.net/ajax/libs/art-template/4.13.2/lib/template-web.min.js"></script>
 		<script src="https://cdn.staticfile.org/twitter-bootstrap/3.3.7/js/bootstrap.min.js"></script>
-		<script src="./js/index.js"></script>
+		<script>
+$(() => {
+	template.defaults.imports.dtFormat = (timestamp) => {
+		var dt = new Date(timestamp * 1000);
+		var y = dt.getFullYear();
+		var mm = dt.getMonth() + 1;
+		var d = dt.getDate();
+		var h = dt.getHours();
+		var m = dt.getMinutes();
+		var s = dt.getSeconds();
+		var add0 = (a) => {
+			return a < 10 ? '0' + a : a;
+		}
+		return y + '-' + add0(mm) + '-' + add0(d) + ' ' + add0(h) + ':' + add0(m) + ':' + add0(s);
+		// 注意，过滤器最后一定要 return 一个值
+	}
+	$.get('./get.php', (data) => {
+		if (JSON.parse(data).code == 200) {
+			$('#app').html(template('template', JSON.parse(data)));
+		}
+	});
+	$('#formAddCmt').on('submit', () => {
+		$.post('./add.php', $('#formAddCmt').serialize(), (data) => {
+			if (JSON.parse(data).code == 200) {
+				$('#cmt-list').empty();
+				$('#app').html(template('template', JSON.parse(data)));
+			}
+		});
+		$('#formAddCmt').get(0).reset();
+		return false;
+	});
+});
+        </script>
 		<!-- 模板声明式渲染 -->
 		<script id="template" type="text/html">
 			<ul class="list-group" id="cmt-list">
