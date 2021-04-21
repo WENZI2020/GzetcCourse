@@ -1,10 +1,10 @@
-﻿<!DOCTYPE html>
+<!DOCTYPE html>
 <html>
 	<head>
 		<title></title>
 	</head>
 	<body>
-		<!-- 页面的主体部分 -->
+		<!-- 内部叠层样式表 -->
 		<style>
 			.news-item {
 			  display: flex;
@@ -44,6 +44,7 @@
 			  justify-content: space-between;
 			}
 		</style>
+        <!-- 内外脚本与类库 -->
 		<script src="https://cdn.staticfile.org/jquery/3.2.1/jquery.min.js"></script>
 		<script src="https://cdn.bootcdn.net/ajax/libs/art-template/4.13.2/lib/template-web.min.js"></script>
 		<script>
@@ -54,6 +55,7 @@
 				});
 			});
 		</script>
+        <!-- 模板声明式渲染 -->
 		<script id="template" type="text/html">
 			<div id="news-list">
 				{{each data}}
@@ -78,6 +80,7 @@
 				{{/each}}
 			</div>
 		</script>
+        <!-- 页面的主体部分 -->
 		<div id="app"></div>
 	</body>
 </html>
