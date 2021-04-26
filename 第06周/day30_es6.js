@@ -57,3 +57,9 @@ global.abc=1;
 // Node的CommonJS的模块包及其依赖包node_modules编程，导出和引入对象
 module.exports={A,a,b}=={A:A,a:a,b:b};
 require('./es6.js')={A,a,b}=={A:A,a:a,b:b};
+// 数组Array的遍历函数 +
+/* 1.find(f); 2.findIndex(f);
+3.some(f);<=>或 4.every(f);<=>且
+5.filter(f); 6.map(f);
+7.forEach(f);
+8.reduce((sum,v,i,arr)=>{return T|F;},0); */
