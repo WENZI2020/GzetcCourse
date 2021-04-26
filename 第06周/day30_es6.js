@@ -17,7 +17,7 @@ let b='3';
 console.log(`我是模板内${A}和${a}和${b}字符串`);
 // 数组、对象末尾添加同类型数据的函数
 var arr1=[],obj1={};
-arr1.push([]);
+arr1.concat([]);
 Object.assign(obj1,{});
 // 数组、对象名前嵌入...变值(函数放末尾)
 var aa=[1,...arr]==[1,...['a']]==[1,'a'];
