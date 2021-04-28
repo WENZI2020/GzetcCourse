@@ -1,20 +1,9 @@
-<!DOCTYPE html><!-- 告诉浏览器，这个文档请以HTML的方式来解析 -->
-<html lang="zh-CN">
-	<!-- HTML文件的根标签 -->
+<!DOCTYPE html>
+<html>
 	<head>
-		<!-- HTML的头标签，头标签主要负责设置一些内容 -->
-		<!-- meta标签 自动刷新页面，或者自动跳转页面 -->
-		<link rel="icon" href="" /><!-- logo图标 -->
-		<meta name="keywords" content="标题" /><!-- 关键词 -->
-		<meta name="description" content="详情" /><!-- 描述信息，会出现在搜索页面 -->
-		<meta name="viewport" content="" /><!-- 响应式窗口适配 -->
-		<meta http-equiv="X-UA-Compatible" content="IE=Edge,chrome=1" /><!-- 浏览器兼容性 -->
-		<meta charset="utf-8" /><!-- 设置页面的字符编码 -->
-		<base /><!-- 整体链接状态 -->
-		<title></title><!-- 设置页面的标题名称 -->
+		<title></title>
 	</head>
 	<body>
-		<!-- 外部叠层样式表 -->
 		<style type="text/css">
 			html,
 			body {
@@ -53,105 +42,9 @@
 				display: none;
 			}
 		</style>
-		<!-- 外部脚本与类库 -->
 		<script src="https://cdn.staticfile.org/jquery/3.2.1/jquery.min.js"></script>
 		<script src="https://unpkg.com/vue/dist/vue.js"></script>
-		<script>
-			$(() => {
-				new Vue({
-					el: '#app',
-					data: {
-						id: '',
-						name: '',
-						flag: false,
-						books: [{
-							id: 1,
-							name: '三国演义',
-							date: 2525609975000
-						}, {
-							id: 2,
-							name: '水浒传',
-							date: 2525609975000
-						}, {
-							id: 3,
-							name: '红楼梦',
-							date: 2525609975000
-						}, {
-							id: 4,
-							name: '西游记',
-							date: 2525609975000
-						}]
-					},
-					methods: {
-						add() {
-							if (this.flag) {
-								this.books = this.books.map((v, i, arr) => {
-									if (v.id == this.id) {
-										return {
-											id: v.id,
-											name: this.name,
-											date: (new Date()).getTime()
-										};
-									} else {
-										return v;
-									}
-								});
-								this.flag = false;
-							} else {
-								this.books = this.books.concat({
-									id: this.id,
-									name: this.name,
-									date: (new Date()).getTime()
-								});
-							}
-							this.id = '';
-							this.name = '';
-						},
-						edit(id) {
-							var book = this.books.find((v, i, arr) => {
-								return v.id == id;
-							});
-							this.id = book.id;
-							this.name = book.name;
-							this.flag = true;
-						},
-						del(id) {
-							this.books = this.books.filter((v, i, arr) => {
-								return v.id != id;
-							});
-						}
-					},
-					filters: {
-						dtFormat: (date) => {
-							date = new Date(date);
-							var arr = [
-								date.getFullYear() + '-',
-								date.getMonth() + 1 + '-',
-								date.getDate() + ' ',
-								date.getHours() + ':',
-								date.getMinutes() + ':',
-								date.getSeconds() + ' '
-							];
-							var add0 = (a) => {
-								return a.length < 3 ? '0' + a : a;
-							}
-							var res = arr.reduce((sum, v, i, arr) => {
-								return sum + add0(v);
-							}, '');
-							return res.trim();
-
-						}
-					},
-					watch: {},
-					computed: {
-						total: function() {
-							return this.books.length;
-						}
-					}
-				});
-			});
-		</script>
-		<!-- 页面主体部分 -->
+		<script src="./index.js"></script>
 		<div id="app" class="grid">
 			<h1 v-cloak>图书管理系统 总数{{total}}</h1>
 			<div class="book">
