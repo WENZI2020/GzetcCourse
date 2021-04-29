@@ -54,6 +54,9 @@ Cla.c();
 // 全局对象浏览器的window和Node的global
 window.abc=1;
 global.abc=1;
+// ES6，导出和引入对象
+export default {A,a,b}|{A:A,a:a,b:b};
+import {A,a,b}|{A:A,a:a,b:b} from './es6.js';
 // Node的CommonJS的模块包及其依赖包node_modules编程，导出和引入对象
 module.exports={A,a,b}=={A:A,a:a,b:b};
 require('./es6.js')={A,a,b}=={A:A,a:a,b:b};
