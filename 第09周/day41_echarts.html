@@ -356,10 +356,6 @@ $(() => {
 		});
 	});
 	echarts.init(div()).setOption({
-		radar: {
-			shape: 'polygon',
-			indicator: ivJsonData62
-		},
 		series: [{
 			type: 'radar',
 			data: ivJsonData61,
@@ -367,7 +363,11 @@ $(() => {
 				show: true
 			},
 			areaStyle: {}
-		}]
+		}],
+        radar: {
+			shape: 'polygon',
+			indicator: ivJsonData62
+		}
 	});
 	echarts.init(div()).setOption({
 		series: [{
