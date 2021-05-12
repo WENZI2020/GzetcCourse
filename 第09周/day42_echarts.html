@@ -20,7 +20,311 @@
 		<script src="https://cdn.staticfile.org/echarts/4.3.0/echarts.min.js"></script>
 		<script src="https://www.runoob.com/static/js/wonderland.js"></script>
 		<script src="./js/dataset.js"></script>
-		<script src="./js/index.js"></script>
+		<script>
+$(() => {
+	var div = () => {
+		return $('#app>div:first').clone(true).insertAfter('#app>div:last').css('display', 'inline-block')
+			.get(0);
+	}
+	// 柱状图的主题：深色和浅色。
+	var e1 = null;
+	var xyDataTheme = (theme, color = '') => {
+		e1 = echarts.init(div(), theme);
+		window.onresize = e1.resize;
+		e1.setOption({
+			xAxis: {
+				type: 'category',
+				data: xAxisData1
+			},
+			yAxis: {
+				type: 'value'
+			},
+			series: [{
+				type: 'bar',
+				data: yAxisData11,
+				label: {
+					show: true,
+					rotate: 60
+				},
+				barWidth: '30%',
+				markPoint: {
+					data: [{
+						type: 'max',
+						name: '最大值'
+					}, {
+						type: 'min',
+						name: '最小值'
+					}]
+				},
+				markLine: {
+					data: [{
+						type: 'average',
+						name: '平均值'
+					}]
+				},
+				itemStyle: {
+					color: color
+				}
+			}]
+		});
+	}
+	xyDataTheme('light');
+	xyDataTheme('dark');
+	// 饼图的调色盘：全局与局部。
+	var e2 = echarts.init(div());
+	window.onresize = e2.resize;
+	e2.setOption({
+		series: [{
+			type: 'pie',
+			data: ivJsonData4,
+			color: ['pink', 'yellow', 'black', 'orange', 'red']
+		}],
+		color: ['red', 'green', 'blue', 'skyblue', 'purple']
+	});
+	// 柱状图的渐变：线性和径向。
+	var color1 = {
+		type: 'linear',
+		x: 0,
+		y: 0,
+		x2: 0,
+		y2: 1,
+		colorStops: [{
+			offset: 0,
+			color: 'red'
+		}, {
+			offset: 1,
+			color: 'blue'
+		}],
+	};
+	var color2 = {
+		type: 'radial',
+		x: 0.5,
+		y: 0.5,
+		r: 0.5,
+		colorStops: [{
+			offset: 0,
+			color: 'red'
+		}, {
+			offset: 1,
+			color: 'blue'
+		}]
+	};
+	xyDataTheme('default', color1);
+	xyDataTheme('default', color2);
+	// 饼图的测试：高亮。
+	var data1 = {
+		name: '淘宝',
+		value: 11231,
+		label: {
+			color: 'green'
+		},
+		itemStyle: {
+			color: 'yellow'
+		},
+		emphasis: {
+			label: {
+				color: 'black'
+			},
+			itemStyle: {
+				color: 'pink'
+			}
+		}
+	};
+	var e3 = echarts.init(div());
+	window.onresize = e3.resize;
+	e3.setOption({
+		title: {
+			text: '饼图的测试',
+			textStyle: {
+				color: 'blue'
+			}
+		},
+		series: [{
+			type: 'pie',
+			data: ivJsonData4.map((v, i, arr) => {
+				return i == 0 ? data1 : v;
+			})
+		}]
+	});
+	// 散点图加载中：展示和隐藏。
+	var e4 = echarts.init(div());
+	window.onresize = e4.resize;
+	e4.showLoading();
+	$.get('./json/dataset.json', (ret) => {
+		var xyAxisData3s = [];
+		ret.forEach((v, i, arr) => {
+			xyAxisData3s.push([v.height, v.weight]);
+		});
+		e4.setOption({
+			xAxis: {
+				type: 'value',
+				scale: true
+			},
+			yAxis: {
+				type: 'value',
+				scale: true
+			},
+			series: [{
+				type: 'effectScatter',
+				data: xyAxisData3s,
+				rippleEffect: {
+					scale: 10
+				},
+				showEffectOn: 'emphasis',
+				itemStyle: {
+					color: (arg) => {
+						var bmi = arg.data[1] / (arg.data[0] / 100 * (arg.data[0] /
+							100));
+						if (bmi > 28) {
+							return 'red';
+						} else {
+							return 'green';
+						}
+					}
+				},
+				symbolSize: (arg) => {
+					var bmi = arg[1] / (arg[0] / 100 * (arg[0] / 100));
+					if (bmi > 28) {
+						return 20;
+					} else {
+						return 5;
+					}
+				}
+			}]
+		});
+		e4.hideLoading();
+	});
+	// 柱状图的数据：静态更新。
+	xyDataTheme('default');
+	var add = $('<button>添加数据</button>');
+	var edit = $('<button>修改数据</button>');
+	$('#app>div:last').prepend([add, edit]);
+	add.on('click', () => {
+		xAxisData1.push('小明');
+		yAxisData11.push(90);
+		e1.setOption({
+			xAxis: {
+				data: xAxisData1
+			},
+			series: [{
+				data: yAxisData11
+			}]
+		});
+	});
+	edit.on('click', () => {
+		var yAxisData11s = [68, 32, 99, 77, 94, 80, 72, 86];
+		e1.setOption({
+			series: [{
+				data: yAxisData11s
+			}]
+		});
+	});
+	// 柱状图的动画：……
+	var e5 = echarts.init(div(), 'wonderland');
+	window.onresize = e5.resize;
+	e5.setOption({
+		xAxis: {
+			type: 'category',
+			data: xAxisData1
+		},
+		yAxis: {
+			type: 'value'
+		},
+		series: [{
+			type: 'bar',
+			data: yAxisData11,
+			label: {
+				show: true,
+				rotate: 60
+			},
+			barWidth: '30%',
+			markPoint: {
+				data: [{
+					type: 'max',
+					name: '最大值'
+				}, {
+					type: 'min',
+					name: '最小值'
+				}]
+			},
+			markLine: {
+				data: [{
+					type: 'average',
+					name: '平均值'
+				}]
+			}
+		}],
+		animation: true,
+		animationEasing: 'elasticInOut',
+		animationThreshold: 99,
+		animationDuration: (arg) => {
+			return arg * 1000;
+		}
+	});
+	// echarts对象的函数。
+	var e6 = echarts.init(div());
+	window.onresize = e6.resize;
+	e6.showLoading();
+	$.get('./json/china.json', (ret) => {
+		echarts.registerMap('china', ret);
+		e6.setOption({
+			toolbox: {
+				feature: {
+					saveAsImage: {}
+				}
+			},
+			geo: {
+				type: 'map',
+				map: 'china'
+			}
+		});
+		e6.hideLoading();
+	});
+	// echartsInstance对象的函数。
+	var e7 = echarts.init(div());
+	window.onresize = e7.resize;
+	var isOption = {
+		tooltip: {
+			show: true,
+		},
+		legend: {
+			data: ['淘宝', '京东', '唯品会', '1号店', '聚美优品']
+		},
+		series: [{
+			type: 'pie',
+			data: ivJsonData4
+		}]
+	};
+	e7.setOption(isOption);
+	var event = $('<button>触发图表</button>');
+	var update = $('<button>更新图表</button>');
+	var detach = $('<button>删除图表</button>');
+	var remove = $('<button>销毁图表</button>');
+	$('#app>div:last').prepend([event, update, detach, remove]);
+	event.on('click', () => {
+		e7.dispatchAction({
+			type: 'highlight',
+			seriesIndex: 0,
+			dataIndex: 1
+		});
+		e7.dispatchAction({
+			type: 'showTip',
+			seriesIndex: 0,
+			dataIndex: 1
+		});
+	});
+	update.on('click', () => {
+		e7.setOption(isOption);
+	});
+	detach.on('click', () => {
+		e7.clear();
+	});
+	remove.on('click', () => {
+		e7.dispose();
+	});
+	echarts.connect([e7, e6, e5, e4, e3, e2, e1]);
+});
+        </script>
 		<!-- 页面的主体部分 -->
 		<div id="app" style="width:1200px;margin:0 auto;text-align:center;">
 			<div style="display:none;width:380px;height:300px;"></div>
