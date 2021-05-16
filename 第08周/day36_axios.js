@@ -1,4 +1,4 @@
-// axious AJAX请求和响应。
+// axios AJAX请求和响应。
 // 请求REQUEST 查询GET 添加POST 更新PUT 删除DELETE
 $(() => {
 	/* 	axios.interceptors.request.use((config) => {
