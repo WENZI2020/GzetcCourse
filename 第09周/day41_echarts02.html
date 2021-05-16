@@ -26,6 +26,7 @@ $(() => {
 		return $('#app>div:first').clone(true).insertAfter('#app>div:last').css('display', 'inline-block')
 			.get(0);
 	}
+    // 配置项。
 	echarts.init(div()).setOption({
 		title: {
 			text: '成绩',
@@ -47,6 +48,7 @@ $(() => {
 			data: [70, 92, 87]
 		}]
 	});
+    // 柱状图。
 	echarts.init(div()).setOption({
 		title: {
 			text: '成绩展示',
@@ -118,6 +120,7 @@ $(() => {
 			data: yAxisData12
 		}]
 	});
+    // 折线图。
 	echarts.init(div()).setOption({
 		xAxis: {
 			type: 'category',
@@ -171,6 +174,7 @@ $(() => {
 			stack: 'all'
 		}]
 	});
+    // 折线图的自缩放。
 	echarts.init(div()).setOption({
 		xAxis: {
 			type: 'category',
@@ -192,6 +196,7 @@ $(() => {
 	xyAxisData3.forEach((v, i, arr) => {
 		xyAxisData3s.push([v.height, v.weight]);
 	});
+    // 散点图。
 	echarts.init(div()).setOption({
 		xAxis: {
 			type: 'value',
@@ -228,6 +233,7 @@ $(() => {
 			}
 		}]
 	});
+    // 直角坐标系配置项。
 	echarts.init(div()).setOption({
 		dataZoom: [{
 			type: 'slider',
@@ -288,6 +294,7 @@ $(() => {
 			data: yAxisData11
 		}]
 	});
+    // 饼图。
 	echarts.init(div()).setOption({
 		series: [{
 			type: 'pie',
@@ -301,6 +308,7 @@ $(() => {
 			}
 		}]
 	});
+    // 中国地图。
 	var e1 = echarts.init(div());
 	$.get('./json/china.json', (ret) => {
 		echarts.registerMap('chinaMap', ret);
@@ -339,6 +347,7 @@ $(() => {
 			}]
 		});
 	});
+    // 安徽地图。
 	var e2 = echarts.init(div());
 	$.get('./json/anhui.json', (ret) => {
 		echarts.registerMap('anhuiMap', ret);
@@ -355,6 +364,7 @@ $(() => {
 			}
 		});
 	});
+    // 雷达图。
 	echarts.init(div()).setOption({
 		radar: {
 			shape: 'polygon',
@@ -369,6 +379,7 @@ $(() => {
 			areaStyle: {}
 		}]
 	});
+    // 仪表盘。
 	echarts.init(div()).setOption({
 		series: [{
 			type: 'gauge',
