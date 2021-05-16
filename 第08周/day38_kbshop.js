@@ -1,4 +1,4 @@
-// vue-router 路由管理器
+// vue-router 路由管理器，组件模板跳转。
 // <router-link to="{name:'',params:{id:''}} | {path:'/',query:{id:''}}"></router-link> <router-view/>
 // $router.go(0); $router.push({name:'',params:{id:''}} | {path:'/',query:{id:''}});
 /* var router = new VueRouter({
