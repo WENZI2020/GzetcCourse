@@ -1,3 +1,4 @@
+// Vue-router路由管理器 
 /* var router = new VueRouter({
 	routes: [{
 		path: '/',
