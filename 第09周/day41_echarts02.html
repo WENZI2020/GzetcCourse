@@ -311,11 +311,11 @@ $(() => {
     // 中国地图。
 	var e1 = echarts.init(div());
 	$.get('./json/china.json', (ret) => {
-		echarts.registerMap('chinaMap', ret);
+		echarts.registerMap('china', ret);
 		e1.setOption({
 			geo: {
 				type: 'map',
-				map: 'chinaMap',
+				map: 'china',
 				center: [108.969122, 34.283494],
 				zoom: 1.2,
 				roam: true,
@@ -350,11 +350,11 @@ $(() => {
     // 安徽地图。
 	var e2 = echarts.init(div());
 	$.get('./json/anhui.json', (ret) => {
-		echarts.registerMap('anhuiMap', ret);
+		echarts.registerMap('anhui', ret);
 		e2.setOption({
 			geo: {
 				type: 'map',
-				map: 'anhuiMap',
+				map: 'anhui',
 				center: [116.507676, 31.752889],
 				zoom: 1.2,
 				roam: true,
