@@ -66,3 +66,9 @@ require('./es6.js')={A,a,b}=={A:A,a:a,b:b};
 5.filter(f); 6.map(f);
 7.forEach(f);
 8.reduce((sum,v,i,arr)=>{return T|F;},0); */
+// 全局[最外层]对象的函数值内this指向window|global
+// 局部[次外层]对象的函数值内this指向本身（除箭头函数外）
+// 对象的函数值调用和变this(对象)：
+/* call(this,'',...);
+bind(this,'',...)();
+apply(this,['']); */
