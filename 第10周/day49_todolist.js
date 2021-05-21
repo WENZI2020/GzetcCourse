@@ -1,6 +1,7 @@
 // Vuex 状态管理器，数据共享源，组件模板传值。
 // store仓库 state状态 getters缓存函数 modules子仓库模块
-// mutations同步函数(commit('')) actions异步函数(dispatch(''))
+// mutations同步函数(commit(''))
+// actions异步函数(dispatch(''))
 $(() => {
 	new Vue({
 		el: '#app',
