@@ -31,8 +31,9 @@ var [A,a,b]=[A,a,b]==['1','2','3']=='123';
 (cc=()=>{
 	return ;
 })();
-// 原型
+// 构造函数(类)的prototype == 类的对象的__proto__;
 var cc=Cla.prototype==obj1.__proto__==obj2.__proto__;
+var dd=Cla.prototype.constructor==obj1|obj2.constructor==Cla;
 // ES6对比ES5的封装类class的定义和继承
 class Cla extends Clas {
 	constructor(a1,a3) {
