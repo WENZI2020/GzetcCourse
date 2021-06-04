@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><!-- 告诉浏览器，这个文档请以HTML的方式来解析 -->
+<!DOCTYPE html><!-- 告诉浏览器，这个文档请以HTML的方式来解析 -->
 <html lang="zh-CN">
 	<!-- HTML文件的根标签 -->
 	<head>
@@ -15,11 +15,61 @@
 	</head>
 	<body>
 		<!-- 外部叠层样式表 -->
-		<link rel="stylesheet" href="./css/index.css">
+		<style>
+@font-face {
+	font-family: 'icomoon';
+}
+
+html,
+body {
+	margin: 0 auto;
+	padding: 0;
+	width: 100%;
+}
+
+.ifont {
+	width: 200px;
+	height: 35px;
+	border: 1px solid #FF0000;
+}
+
+.ifont::after {
+	content: '\e91e';
+	font-family: 'icomoon';
+	font-size: 18px;
+	line-height: 35px;
+	color: #FF0000;
+	float: right;
+	padding-right: 10px;
+}
+
+.tudou {
+	position: relative;
+	width: 444px;
+	height: 320px;
+	margin: 30px 0;
+	background: pink;
+}
+
+.tudou::before {
+	content: '';
+	position: absolute;
+	top: 0;
+	left: 0;
+	display: none;
+	width: inherit;
+	height: inherit;
+	background: rgba(0, 0, 0, .4);
+}
+
+.tudou:hover::before {
+	display: block;
+}
+        </style>
 		<!-- 外部脚本与类库 -->
 		<script src="https://cdn.static.runoob.com/libs/html5shiv/3.7/html5shiv.min.js"></script>
 		<!-- 页面的主体部分 -->
 		<div class="ifont"></div>
-		<div class="tudou"><img alt="" width="100%" height="100%" /></div>
+		<div class="tudou"><img width="100%" height="100%" /></div>
 	</body>
 </html>
