@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><!-- 告诉浏览器，这个文档请以HTML的方式来解析 -->
+<!DOCTYPE html><!-- 告诉浏览器，这个文档请以HTML的方式来解析 -->
 <html lang="zh-CN">
 	<!-- HTML文件的根标签 -->
 	<head>
@@ -15,7 +15,91 @@
 	</head>
 	<body>
 		<!-- 外部叠层样式表 -->
-		<link rel="stylesheet" href="./css/index.css">
+		<style>
+html,
+body {
+	width: 100%;
+	margin: 0 auto;
+	padding: 0;
+}
+
+.i1,
+.i2 {
+	display: inline-block;
+	width: 10px;
+	height: 10px;
+	border-right: 1px solid #6b4d39;
+	border-bottom: 1px solid #6b4d39;
+	transform: rotate(135deg);
+	position: relative;
+}
+
+.i2 {
+	transform: rotate(-45deg);
+}
+
+header,
+footer,
+nav,
+article,
+aside,
+section {
+	line-height: 51px;
+	background: #9bbb59;
+	border-radius: 13px;
+	color: #303030;
+	margin: 13px;
+	font-size: 16px;
+	font-weight: 550;
+	text-align: center;
+}
+
+header,
+article,
+section {
+	border: 1px solid #6d6d6d;
+}
+
+footer,
+nav,
+aside {
+	border: 1px solid #385d8a;
+}
+
+header,
+footer,
+nav {
+	width: 550px;
+	height: 51px;
+}
+
+section {
+	width: 196px;
+	height: 53px;
+	line-height: 53px;
+	background: #cbdab5;
+	margin: 15px auto;
+}
+
+article {
+	vertical-align: top;
+	display: inline-block;
+	height: 160px;
+	width: 280px;
+	margin: 0;
+	margin-left: 13px;
+	line-height: 64px;
+}
+
+aside {
+	vertical-align: top;
+	display: inline-block;
+	height: 160px;
+	width: 250px;
+	margin: 0 13px;
+	line-height: 64px;
+}
+        </style>
 		<!-- 外部脚本与类库 -->
 		<script src="https://cdn.static.runoob.com/libs/html5shiv/3.7/html5shiv.min.js"></script>
 		<!-- 页面的主体部分 -->
