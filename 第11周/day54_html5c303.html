@@ -1,4 +1,4 @@
-﻿<!DOCTYPE html><!-- 告诉浏览器，这个文档请以HTML的方式来解析 -->
+<!DOCTYPE html><!-- 告诉浏览器，这个文档请以HTML的方式来解析 -->
 <html lang="zh-CN">
 	<!-- HTML文件的根标签 -->
 	<head>
@@ -15,7 +15,94 @@
 	</head>
 	<body>
 		<!-- 外部叠层样式表 -->
-		<link rel="stylesheet" href="./css/index.css">
+		<style>
+html,
+body {
+	margin: 0 auto;
+	padding: 0;
+	width: 100%;
+	position: relative;
+}
+
+.on {
+	text-decoration: none;
+	float: right;
+	display: inline-block;
+	text-align: center;
+	cursor: pointer;
+	font-size: 13px;
+	height: 24px;
+	width: 48px;
+	line-height: 24px;
+	margin: 18px 24px;
+	border-radius: 6px;
+	color: #ffffff;
+	background: #4e6ef2;
+}
+
+.off {
+	text-decoration: none;
+	font-size: 28px;
+	float: right;
+	cursor: pointer;
+	color: #cdcdcd;
+	margin: 1px 16px;
+}
+
+#login:target {
+	display: block;
+}
+
+#login {
+	display: none;
+	position: absolute;
+	z-index: 60000;
+	top: 0;
+	left: 0;
+	width: 100%;
+	height: 100vh;
+	background: rgba(0, 0, 0, .4);
+}
+
+#login>p {
+	position: fixed;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 356px;
+	height: 429px;
+	margin: 0;
+	padding: 0;
+	background: #ffffff;
+}
+
+.ifont {
+	display: inline-block;
+	width: 200px;
+	height: 35px;
+	border: 1px solid #000000;
+}
+
+.ifont::after {
+	content: '';
+	float: right;
+	display: inline-block;
+	position: relative;
+	top: 9px;
+	right: 15px;
+	width: 10px;
+	height: 10px;
+	border-right: 1px solid #000000;
+	border-bottom: 1px solid #000000;
+	transform: rotate(45deg);
+	transition: all .3s;
+}
+
+.ifont:hover::after {
+	top: 16px;
+	transform: rotate(-135deg);
+}
+        </style>
 		<!-- 外部脚本与类库 -->
 		<script src="https://cdn.static.runoob.com/libs/html5shiv/3.7/html5shiv.min.js"></script>
 		<!-- 页面的主体部分 -->
