@@ -15,7 +15,137 @@
 	</head>
 	<body>
 		<!-- 外部叠层样式表 -->
-		<link rel="stylesheet" href="./css/index.css">
+		<style>
+html,
+body {
+	position: relative;
+	margin: 0 auto;
+	padding: 0;
+	width: 100%;
+}
+
+@keyframes pulse {
+	from {}
+
+	70% {
+		width: 40px;
+		height: 40px;
+		opacity: 1;
+	}
+
+	to {
+		width: 70px;
+		height: 70px;
+		opacity: 0;
+	}
+}
+
+.map {
+	position: relative;
+	background: #333333 url(../img/map.png) no-repeat;
+	border: 3px solid #373a48;
+	width: 747px;
+	height: 616px;
+	margin: 0 auto;
+}
+
+.city {
+	position: absolute;
+	top: 228px;
+	right: 193px;
+	color: #ffffff;
+}
+
+.gz {
+	top: 543px;
+	right: 193px;
+}
+
+.tb {
+	top: 498px;
+	right: 80px;
+}
+
+.dotted {
+	width: 8px;
+	height: 8px;
+	background: #0099ff;
+	border-radius: 50%;
+}
+
+[class^="pulse"] {
+	position: absolute;
+	top: 50%;
+	left: 50%;
+	transform: translate(-50%, -50%);
+	width: 8px;
+	height: 8px;
+	box-shadow: 0 0 12px #009dfd;
+	border-radius: 50%;
+	animation: pulse 1.2s linear infinite;
+	z-index: 10;
+}
+
+.pulse2 {
+	animation-delay: 0.4s;
+}
+
+.pulse3 {
+	animation-delay: 0.8s;
+}
+
+.pic {
+	position: fixed;
+	bottom: 0;
+	left: 0%;
+	z-index: -10;
+	height: 336px;
+	width: 100vw;
+	background: url(../img/bg2.png) left/cover, url(../img/bg1.png) left/cover;
+	animation: bg 35s linear infinite;
+}
+
+.one {
+	position: absolute;
+	bottom: 0;
+	left: 0%;
+	z-index: 10;
+	width: 200px;
+	height: 100px;
+	background: url(../img/bear.png) left;
+	animation: bear 3s steps(8) infinite, move 3s ease-in-out infinite;
+}
+
+@keyframes bg {
+	form {
+		background-position: left;
+	}
+
+	to {
+		background-position: calc(-3840px + 100%);
+	}
+}
+
+@keyframes bear {
+	from {
+		background-position: left;
+	}
+
+	to {
+		background-position: 1600px;
+	}
+}
+
+@keyframes move {
+	from {
+		left: -200px;
+	}
+
+	to {
+		left: 100%;
+	}
+}
+        </style>
 		<!-- 外部脚本与类库 -->
 		<script src="https://cdn.static.runoob.com/libs/html5shiv/3.7/html5shiv.min.js"></script>
 		<!-- 页面的主体部分 -->
