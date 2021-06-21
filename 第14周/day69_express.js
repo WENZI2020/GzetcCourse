@@ -40,7 +40,7 @@ app.post('/:id', (request, response, next) => {
 app.use('/', user);
 app.use('/', Express.static('json'));
 app.listen(8080);
-/*  */
+/* ------ */
 const Express = require('express');
 
 const router = Express.Router();
@@ -55,4 +55,4 @@ router.post('/user/:user_id', (req, res) => {
 	res.send('1');
 });
 module.exports = router;
-/*  */
+/* ------ */
