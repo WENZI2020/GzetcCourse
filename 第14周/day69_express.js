@@ -40,3 +40,19 @@ app.post('/:id', (request, response, next) => {
 app.use('/', user);
 app.use('/', Express.static('json'));
 app.listen(8080);
+/*  */
+const Express = require('express');
+
+const router = Express.Router();
+router.get('/user/:user_id', (req, res) => {
+	console.log(req.params, req.query);
+	res.send(JSON.parse(JSON.stringify({
+		'key': 'value'
+	})));
+});
+router.post('/user/:user_id', (req, res) => {
+	console.log(req.params, req.body);
+	res.send('1');
+});
+module.exports = router;
+/*  */
