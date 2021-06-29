@@ -94,7 +94,7 @@ $(() => {
 		template: `<div>
 		<h3>用户详情</h3>
 		<p v-cloak>编号：{{id}}</p>
-		<button @click="$router.go(-1)">后退</button></div>`
+		<button @click="$router.go(-1)">返回上一页</button></div>`
 	};
 	new Vue({
 		el: "#app",
